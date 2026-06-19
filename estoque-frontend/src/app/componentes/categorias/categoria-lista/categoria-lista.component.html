@@ -1,0 +1,54 @@
+<div class="pagina-container">
+  <div class="pagina-cabecalho">
+    <h2><i class="pi pi-tags"></i> Categorias</h2>
+    <p-button label="Nova Categoria" icon="pi pi-plus" (onClick)="abrirFormulario()"></p-button>
+  </div>
+
+  <p-table [value]="categorias" [loading]="carregando"
+           dataKey="id" styleClass="p-datatable-striped p-datatable-sm"
+           [tableStyle]="{ 'min-width': '40rem' }" [attr.data-cy]="'categoria-lista'">
+
+    <ng-template pTemplate="header">
+      <tr>
+        <th>Nome</th>
+        <th>Descrição</th>
+        <th style="text-align:center">Status</th>
+        <th style="text-align:center; width: 120px">Ações</th>
+      </tr>
+    </ng-template>
+
+    <ng-template pTemplate="body" let-categoria>
+      <tr>
+        <td><strong>{{ categoria.nome }}</strong></td>
+        <td>{{ categoria.descricao || '—' }}</td>
+        <td style="text-align:center">
+          <p-tag [value]="categoria.ativo ? 'Ativa' : 'Inativa'"
+                 [severity]="categoria.ativo ? 'success' : 'danger'">
+          </p-tag>
+        </td>
+        <td style="text-align:center">
+          <p-button icon="pi pi-pencil" severity="secondary" [rounded]="true" [text]="true"
+                    pTooltip="Editar" (onClick)="abrirFormulario(categoria)">
+          </p-button>
+          <p-button icon="pi pi-trash" severity="danger" [rounded]="true" [text]="true"
+                    pTooltip="Excluir" (onClick)="confirmarExclusao(categoria)">
+          </p-button>
+        </td>
+      </tr>
+    </ng-template>
+
+    <ng-template pTemplate="emptymessage">
+      <tr>
+        <td colspan="4" style="text-align:center; padding: 2rem">
+          <p>Nenhuma categoria cadastrada</p>
+        </td>
+      </tr>
+    </ng-template>
+  </p-table>
+</div>
+
+<app-categoria-form
+  [visivel]="exibirFormulario"
+  [categoria]="categoriaSelecionada"
+  (fechar)="fecharFormulario($event)">
+</app-categoria-form>

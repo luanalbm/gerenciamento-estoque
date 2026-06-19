@@ -1,0 +1,32 @@
+<p-dialog [header]="titulo" [(visible)]="visivel" [modal]="true"
+          (onHide)="cancelar()" [style]="{ width: '440px' }" [draggable]="false">
+
+  <form [formGroup]="form" class="form-campos">
+
+    <div class="campo">
+      <label>Nome <span class="obrigatorio">*</span></label>
+      <input pInputText formControlName="nome" placeholder="Nome da categoria" class="w-full" />
+      <small class="erro" *ngIf="erroVisivel('nome')">{{ mensagemErro('nome') }}</small>
+    </div>
+
+    <div class="campo">
+      <label>Descrição</label>
+      <textarea pInputTextarea formControlName="descricao" rows="3"
+                placeholder="Descrição opcional" class="w-full">
+      </textarea>
+    </div>
+
+    <div class="campo campo-switch">
+      <label>Ativa</label>
+      <p-inputSwitch formControlName="ativo"></p-inputSwitch>
+    </div>
+
+  </form>
+
+  <ng-template pTemplate="footer">
+    <p-button label="Cancelar" icon="pi pi-times" severity="secondary" (onClick)="cancelar()"></p-button>
+    <p-button [label]="categoria ? 'Salvar' : 'Criar'" icon="pi pi-check"
+              [loading]="salvando" (onClick)="salvar()">
+    </p-button>
+  </ng-template>
+</p-dialog>

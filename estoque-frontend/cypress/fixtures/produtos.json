@@ -1,0 +1,107 @@
+{
+    "content": [
+        {
+            "ativo": true,
+            "atualizadoEm": "2026-06-18T23:23:45",
+            "categoriaId": 1,
+            "categoriaNome": "Eletrônicos",
+            "criadoEm": "2026-06-18T23:23:45",
+            "descricao": "Smartphone Android 256GB",
+            "id": 1,
+            "nome": "Smartphone Samsung Galaxy",
+            "preco": 1299.9,
+            "quantidadeEstoque": 50,
+            "sku": "ELET-001"
+        },
+        {
+            "ativo": true,
+            "atualizadoEm": "2026-06-18T23:23:45",
+            "categoriaId": 1,
+            "categoriaNome": "Eletrônicos",
+            "criadoEm": "2026-06-18T23:23:45",
+            "descricao": "Notebook i7, 16GB RAM SSD",
+            "id": 2,
+            "nome": "Notebook Dell Inspiron",
+            "preco": 3499.9,
+            "quantidadeEstoque": 20,
+            "sku": "ELET-002"
+        },
+        {
+            "ativo": true,
+            "atualizadoEm": "2026-06-18T23:23:45",
+            "categoriaId": 2,
+            "categoriaNome": "Alimentos",
+            "criadoEm": "2026-06-18T23:23:45",
+            "descricao": "Arroz branco",
+            "id": 3,
+            "nome": "Arroz Branco 5kg",
+            "preco": 25.9,
+            "quantidadeEstoque": 200,
+            "sku": "ALIM-001"
+        },
+        {
+            "ativo": true,
+            "atualizadoEm": "2026-06-18T23:23:45",
+            "categoriaId": 2,
+            "categoriaNome": "Alimentos",
+            "criadoEm": "2026-06-18T23:23:45",
+            "descricao": "Feijão carioca",
+            "id": 4,
+            "nome": "Feijão Carioca 1kg",
+            "preco": 9.9,
+            "quantidadeEstoque": 150,
+            "sku": "ALIM-002"
+        },
+        {
+            "ativo": true,
+            "atualizadoEm": "2026-06-18T23:23:45",
+            "categoriaId": 3,
+            "categoriaNome": "Vestuário",
+            "criadoEm": "2026-06-18T23:23:45",
+            "descricao": "Camiseta polo algodão",
+            "id": 5,
+            "nome": "Camiseta Polo Masculina",
+            "preco": 89.9,
+            "quantidadeEstoque": 100,
+            "sku": "VEST-001"
+        },
+        {
+            "ativo": true,
+            "atualizadoEm": "2026-06-18T23:23:45",
+            "categoriaId": 4,
+            "categoriaNome": "Ferramentas",
+            "criadoEm": "2026-06-18T23:23:45",
+            "descricao": "Furadeira elétrica",
+            "id": 6,
+            "nome": "Furadeira Bosch",
+            "preco": 349.9,
+            "quantidadeEstoque": 30,
+            "sku": "FERR-001"
+        }
+    ],
+    "empty": false,
+    "first": true,
+    "last": true,
+    "number": 0,
+    "numberOfElements": 6,
+    "pageable": {
+        "offset": 0,
+        "paged": true,
+        "pageNumber": 0,
+        "pageSize": 20,
+        "sort": {
+            "empty": false,
+            "sorted": true,
+            "unsorted": false
+        },
+        "unpaged": false
+    },
+    "size": 20,
+    "sort": {
+        "empty": false,
+        "sorted": true,
+        "unsorted": false
+    },
+    "totalElements": 6,
+    "totalPages": 1
+}

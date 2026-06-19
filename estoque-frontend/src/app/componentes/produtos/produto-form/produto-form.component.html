@@ -1,0 +1,71 @@
+﻿<p-dialog [header]="titulo" [(visible)]="visivel" [modal]="true" [closable]="true"
+          (onHide)="cancelar()" [style]="{ width: '560px' }" [draggable]="false"
+          [breakpoints]="{ '768px': '95vw' }">
+
+  <form [formGroup]="form">
+    <div class="formgrid grid">
+
+      <div class="field col-12 md:col-6">
+        <label class="font-semibold text-sm text-700 block mb-1">SKU <span class="text-red-500">*</span>
+        </label>
+        <input pInputText formControlName="sku" placeholder="Ex: ELET-001" class="w-full"
+               pTooltip="Código único de identificação do produto no estoque"
+               tooltipPosition="top"
+               [class.ng-invalid]="erroVisivel('sku')" [class.ng-dirty]="erroVisivel('sku')" />
+        <small class="p-error" *ngIf="erroVisivel('sku')">{{ mensagemErro('sku') }}</small>
+      </div>
+
+      <div class="field col-12 md:col-6">
+        <label class="font-semibold text-sm text-700 block mb-1">Categoria <span class="text-red-500">*</span></label>
+        <p-dropdown formControlName="categoriaId" [options]="categorias"
+                    optionLabel="nome" optionValue="id"
+                    placeholder="Selecione..." class="w-full"
+                    [class.ng-invalid]="erroVisivel('categoriaId')">
+        </p-dropdown>
+        <small class="p-error" *ngIf="erroVisivel('categoriaId')">{{ mensagemErro('categoriaId') }}</small>
+      </div>
+
+      <div class="field col-12">
+        <label class="font-semibold text-sm text-700 block mb-1">Nome <span class="text-red-500">*</span></label>
+        <input pInputText formControlName="nome" placeholder="Nome do produto" class="w-full"
+               [class.ng-invalid]="erroVisivel('nome')" [class.ng-dirty]="erroVisivel('nome')" />
+        <small class="p-error" *ngIf="erroVisivel('nome')">{{ mensagemErro('nome') }}</small>
+      </div>
+
+      <div class="field col-12 md:col-6">
+        <label class="font-semibold text-sm text-700 block mb-1">Preço <span class="text-red-500">*</span></label>
+        <p-inputNumber formControlName="preco" mode="currency" currency="BRL"
+                       locale="pt-BR" [minFractionDigits]="2" class="w-full"
+                       [class.ng-invalid]="erroVisivel('preco')">
+        </p-inputNumber>
+        <small class="p-error" *ngIf="erroVisivel('preco')">{{ mensagemErro('preco') }}</small>
+      </div>
+
+      <div class="field col-12 md:col-6 flex align-items-end pb-3">
+        <div class="flex align-items-center gap-3">
+          <p-inputSwitch formControlName="ativo" inputId="ativo"></p-inputSwitch>
+          <label for="ativo" class="font-semibold text-sm text-700 cursor-pointer">Produto ativo</label>
+        </div>
+      </div>
+
+      <div class="field col-12">
+        <label class="font-semibold text-sm text-700 block mb-1">Descrição</label>
+        <textarea pInputTextarea formControlName="descricao" rows="3" [autoResize]="true"
+                  placeholder="Descrição opcional..." class="w-full">
+        </textarea>
+      </div>
+
+    </div>
+  </form>
+
+  <ng-template pTemplate="footer">
+    <div class="flex justify-content-end gap-2">
+      <p-button label="Cancelar" icon="pi pi-times" severity="secondary" [outlined]="true"
+                (onClick)="cancelar()">
+      </p-button>
+      <p-button [label]="produto ? 'Salvar alterações' : 'Criar produto'" icon="pi pi-check"
+                [loading]="salvando" (onClick)="salvar()">
+      </p-button>
+    </div>
+  </ng-template>
+</p-dialog>

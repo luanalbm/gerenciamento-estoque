@@ -1,0 +1,21 @@
+services:
+  mysql:
+    image: mysql:8
+    container_name: estoque-mysql-back
+    environment:
+      MYSQL_DATABASE: estoque_db
+      MYSQL_USER: estoque
+      MYSQL_PASSWORD: estoque123
+      MYSQL_ROOT_PASSWORD: root123
+    ports:
+      - "3307:3306"
+    volumes:
+      - estoque_data:/var/lib/mysql
+    healthcheck:
+      test: [ "CMD", "mysqladmin", "ping", "-h", "localhost", "-u", "estoque", "-pestoque123" ]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+volumes:
+  estoque_data:

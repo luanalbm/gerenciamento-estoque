@@ -1,0 +1,23 @@
+<p-toast position="top-right"></p-toast>
+<p-confirmDialog></p-confirmDialog>
+
+<div class="layout-container">
+  <nav class="layout-topbar">
+    <div class="topbar-brand">
+      <i class="pi pi-box"></i>
+      <span>Gestão de Estoque</span>
+    </div>
+    <div class="topbar-menu">
+      <a routerLink="/produtos" routerLinkActive="active">
+        <i class="pi pi-shopping-bag"></i> Produtos
+      </a>
+      <a routerLink="/categorias" routerLinkActive="active">
+        <i class="pi pi-tags"></i> Categorias
+      </a>
+    </div>
+  </nav>
+
+  <main class="layout-content">
+    <router-outlet></router-outlet>
+  </main>
+</div>

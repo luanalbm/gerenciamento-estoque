@@ -1,0 +1,42 @@
+services:
+  mysql:
+    image: mysql:8
+    container_name: estoque-mysql
+    environment:
+      MYSQL_DATABASE: estoque_db
+      MYSQL_USER: estoque
+      MYSQL_PASSWORD: estoque123
+      MYSQL_ROOT_PASSWORD: root123
+    volumes:
+      - estoque_data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-u", "estoque", "-pestoque123"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  estoque-api:
+    build:
+      context: ./estoque-api/estoque-api
+    container_name: estoque-api
+    environment:
+      SPRING_DATASOURCE_URL: jdbc:mysql://mysql:3306/estoque_db?useSSL=false&serverTimezone=UTC&allowPublicKeyRetrieval=true
+      SPRING_DATASOURCE_USERNAME: estoque
+      SPRING_DATASOURCE_PASSWORD: estoque123
+    ports:
+      - "8080:8080"
+    depends_on:
+      mysql:
+        condition: service_healthy
+
+  estoque-frontend:
+    build:
+      context: ./estoque-frontend
+    container_name: estoque-frontend
+    ports:
+      - "80:80"
+    depends_on:
+      - estoque-api
+
+volumes:
+  estoque_data:

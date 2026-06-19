@@ -1,0 +1,41 @@
+﻿.tipo-card {
+  transition: all 0.18s ease;
+  user-select: none;
+
+  &.tipo-inativo {
+    border-color: #e2e8f0;
+    color: #94a3b8;
+    background: #fafafa;
+
+    &:hover {
+      border-color: #93c5fd;
+      background: #f0f7ff;
+      color: #3b82f6;
+    }
+  }
+
+  &.tipo-entrada-ativo {
+    border-color: #22c55e;
+    background: #f0fdf4;
+    color: #16a34a;
+  }
+
+  &.tipo-saida-ativo {
+    border-color: #3b82f6;
+    background: #eff6ff;
+    color: #1d4ed8;
+  }
+}
+
+:host ::ng-deep {
+  .p-inputnumber {
+    width: 100%;
+
+    .p-inputnumber-input {
+      width: 100%;
+      text-align: center;
+      font-size: 1.1rem;
+      font-weight: 600;
+    }
+  }
+}

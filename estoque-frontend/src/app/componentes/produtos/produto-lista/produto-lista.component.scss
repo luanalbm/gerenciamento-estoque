@@ -1,0 +1,73 @@
+﻿:host ::ng-deep {
+  .p-card {
+    border-radius: 12px;
+    box-shadow: 0 1px 4px rgba(0,0,0,.08), 0 4px 16px rgba(0,0,0,.06);
+    overflow: hidden;
+  }
+
+  .p-card .p-card-body {
+    padding: 1.25rem 1.5rem 1.5rem;
+  }
+
+  .p-card .p-card-content {
+    padding: 0;
+  }
+
+  .p-datatable .p-datatable-thead > tr > th {
+    background: #f0f7ff;
+    color: #1e3a5f;
+    font-size: 0.78rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    border-bottom: 2px solid #bfdbfe !important;
+    white-space: nowrap;
+  }
+
+  .p-datatable-striped .p-datatable-tbody > tr:nth-child(even) {
+    background: #f8fafc;
+  }
+
+  .p-datatable .p-datatable-tbody > tr:hover {
+    background: #eff6ff !important;
+  }
+
+  .p-paginator {
+    background: transparent;
+    border-top: 1px solid var(--surface-200);
+    padding-top: 0.75rem;
+  }
+}
+
+.card-header {
+  background: linear-gradient(135deg, #1e3a5f 0%, #2563eb 100%);
+  color: #fff;
+  border-bottom: none;
+
+  h2, span { color: #fff !important; }
+  span.text-500 { color: rgba(255,255,255,.7) !important; }
+
+  .header-icon {
+    background: rgba(255,255,255,.15);
+    color: #fff;
+  }
+}
+
+.filtros-bar {
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  padding: 0.65rem 0.75rem !important;
+}
+
+.sku-chip {
+  display: inline-block;
+  background: #eff6ff;
+  color: #1d4ed8;
+  border: 1px solid #bfdbfe;
+  border-radius: 4px;
+  font-family: 'Courier New', monospace;
+  font-size: 0.78rem;
+  font-weight: 600;
+  padding: 2px 8px;
+}

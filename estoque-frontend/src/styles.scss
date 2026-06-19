@@ -1,0 +1,30 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+  font-size: 14px;
+  background: #eef2f7;
+  color: #333;
+  margin: 0;
+  padding: 0;
+}
+
+.p-component {
+  font-family: inherit;
+}
+
+.p-button {
+  font-weight: 600;
+}
+
+.p-tag {
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+
+.p-badge {
+  font-size: 0.75rem;
+  font-weight: 700;
+}
