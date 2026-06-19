@@ -1,5 +1,5 @@
 ﻿<p-dialog [header]="titulo" [(visible)]="visivel" [modal]="true" [closable]="true"
-          (onHide)="cancelar()" [style]="{ width: '560px' }" [draggable]="false"
+          (onHide)="cancelar()" [style]="{ width: '560px', height: '600px' }" [draggable]="false"
           [breakpoints]="{ '768px': '95vw' }">
 
   <form [formGroup]="form">
@@ -50,7 +50,7 @@
 
       <div class="field col-12">
         <label class="font-semibold text-sm text-700 block mb-1">Descrição</label>
-        <textarea pInputTextarea formControlName="descricao" rows="3" [autoResize]="true"
+        <textarea pInputTextarea formControlName="descricao" rows="5"
                   placeholder="Descrição opcional..." class="w-full">
         </textarea>
       </div>
